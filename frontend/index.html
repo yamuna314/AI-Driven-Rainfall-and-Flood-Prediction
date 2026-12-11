@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainfall Early Warning &amp; Inundation Dashboard</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Rainfall Early Warning &amp; Inundation Prediction</h1>
+    <span id="domain" class="muted"></span>
+  </div>
+  <div id="overall" class="badge">--</div>
+</header>
+<main>
+  <aside>
+    <section>
+      <label for="scene">Scenario</label>
+      <select id="scene"></select>
+      <label for="engine">Forecast engine</label>
+      <select id="engine"></select>
+    </section>
+    <section>
+      <label>Map layer</label>
+      <div class="seg" id="layers">
+        <button data-layer="rain" class="on">Rainfall</button>
+        <button data-layer="flood">Inundation</button>
+        <button data-layer="alert">Alert level</button>
+      </div>
+    </section>
+    <section>
+      <div class="row"><label>Time</label><span id="tlabel" class="mono"></span></div>
+      <input type="range" id="slider" min="0" max="0" value="0">
+      <button id="play" class="plain">Play</button>
+    </section>
+    <section>
+      <div class="kpis">
+        <div><span class="k" id="k-int">--</span><span class="muted">Peak rain (mm/h)</span></div>
+        <div><span class="k" id="k-depth">--</span><span class="muted">Max depth (m)</span></div>
+        <div><span class="k" id="k-rmse">--</span><span class="muted">RMSE vs truth</span></div>
+      </div>
+    </section>
+    <section>
+      <label>Legend</label>
+      <div id="legend"></div>
+    </section>
+  </aside>
+  <div class="center">
+    <div id="map"></div>
+    <div class="table-wrap">
+      <table id="zones">
+        <thead><tr><th>Zone</th><th>Level</th><th>Peak (mm/h)</th><th>3 h accum (mm)</th><th>Max depth (m)</th><th>Flooded %</th><th>Lead (min)</th><th>Advisory</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

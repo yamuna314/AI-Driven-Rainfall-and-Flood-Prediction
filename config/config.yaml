@@ -1,0 +1,43 @@
+# Central configuration for the Rainfall Early Warning & Inundation system
+domain:
+  name: Chennai Metropolitan Region
+  lat_min: 12.60
+  lat_max: 13.40
+  lon_min: 79.90
+  lon_max: 80.50
+  grid_size: 48            # must be divisible by 4 (U-Net)
+
+time:
+  step_minutes: 30
+  history_steps: 6         # 3 h of observations
+  forecast_steps: 6        # 3 h of forecast
+
+synthetic:
+  n_scenes: 160
+  n_gauges: 25
+  seed: 42
+
+fusion:
+  weights:                 # relative trust of each observation source
+    radar: 0.55
+    satellite: 0.25
+    gauge: 0.60            # peak weight, decays with distance from gauge
+
+training:
+  val_fraction: 0.2
+  seed: 7
+  rainfall: {epochs: 25, batch_size: 8, lr: 0.002, hidden: [16, 16]}
+  inundation: {epochs: 40, batch_size: 8, lr: 0.003, base_channels: 16}
+
+# Alert thresholds (tunable defaults - align with your regional/IMD guidelines)
+alerts:
+  intensity_mm_hr: {yellow: 7.6, orange: 15.6, red: 35.5}
+  accum_3h_mm:     {yellow: 30.0, orange: 64.5, red: 115.6}
+  flood_depth_m:   {yellow: 0.10, orange: 0.30, red: 0.60}
+  zones_per_side: 4
+
+paths:
+  scenes: data/scenes.npz
+  rainfall_ckpt: models/rainfall_convlstm.pt
+  inundation_ckpt: models/inundation_unet.pt
+  metrics: outputs/metrics.json

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rainflood-ews"
+version = "0.1.0"
+description = "AI/ML integrated heavy rainfall early warning and inundation prediction system"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pyyaml", "fastapi", "uvicorn[standard]"]
+
+[project.optional-dependencies]
+deep = ["torch"]
+dev = ["pytest", "httpx"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
