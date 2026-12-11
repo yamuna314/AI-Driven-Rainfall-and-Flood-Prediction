@@ -1,3 +1,4 @@
+
 # AI/ML-Based Integrated Heavy Rainfall Early Warning and Inundation Prediction System
 
 Fuses **satellite**, **Doppler radar**, **rain-gauge / AWS** and **NWP** data, forecasts rainfall for the
@@ -52,4 +53,6 @@ Everything runs on **synthetic** scenes by default so the pipeline is reproducib
 observed/hydrodynamic-model inundation (e.g. Sentinel-1 flood maps, HEC-RAS/LISFLOOD-FP runs, field reports).
 Replace the regular alert zones with administrative boundaries, and tune thresholds in `config.yaml`.
 
-See `docs/ARCHITECTURE.md` for design notes and limitations.
+See `docs/ARCHITECTURE.md` for design notes and limitations
+
+
